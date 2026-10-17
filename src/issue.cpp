@@ -1,0 +1,16 @@
+#include <iostream>
+#include "../include/issue.h"
+using namespace std;
+
+issue::issue(int id, string title, int priority, string status){
+    this->id = id;
+    this->title = title;
+    this->priority = priority;
+    this->status = status;
+}
+
+void issue:: displayIssue(){
+    cout << "========== ISSUE DETAILS ==========\n\n";
+    cout << "Issue ID: "<< id;cout << "\nTitle: "<< title << "\n";cout << "Priority: "<< priority;cout << "\nstatus: "<<status;
+    cout << "\n===================================\n"; 
+}

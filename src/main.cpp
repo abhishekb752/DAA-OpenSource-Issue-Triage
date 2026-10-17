@@ -1,4 +1,5 @@
 #include <iostream>
+#include "../include/issue.h"
 using namespace std;
 
 int main() {
@@ -12,7 +13,11 @@ int main() {
 
     cout << "Enter Your Choice: "; cin >>  x;
     switch (x){
-        case 1: cout<<"1\n"; break;
+        case 1:{ 
+            issue i(101,"A1",2,"B1"); 
+            i.displayIssue();
+            break;
+        }
         case 2: cout<<"2\n"; break;
         case 3: cout<<"3\n"; break;
         case 4: cout<<"4\n"; break;
