@@ -1,3 +1,4 @@
+#pragma once
 #include <string>
 using namespace std;
 
@@ -11,4 +12,5 @@ class issue{
     public:
         issue(int id, string title, int priority, string status);
         void displayIssue();
+        int getID() const;
 };

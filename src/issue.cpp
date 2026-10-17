@@ -14,3 +14,7 @@ void issue:: displayIssue(){
     cout << "Issue ID: "<< id;cout << "\nTitle: "<< title << "\n";cout << "Priority: "<< priority;cout << "\nstatus: "<<status;
     cout << "\n===================================\n"; 
 }
+
+int issue::getID() const{
+    return id;
+}
