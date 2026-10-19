@@ -25,10 +25,9 @@
 **First bug:** Entering letters into `cin >> x` causes extraction failure. A failed read must be detected before using `x`; it does not safely mean the user chose `0`.
 
 ### Revision questions
-1. What is the difference between a commit and a push?
-2. Why does Git not show an empty directory?
-3. Why use `do-while` for an interactive menu?
-4. What happens when `cin` cannot parse an integer?
+1. Why does Git not show an empty directory?
+2. Why use `do-while` for an interactive menu?
+3. What happens when `cin` cannot parse an integer?
 
 **Milestone:** Repository connected and initial menu working.
 

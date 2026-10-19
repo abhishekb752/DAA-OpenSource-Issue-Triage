@@ -9,7 +9,7 @@ issue::issue(int id, string title, int priority, string status){
     this->status = status;
 }
 
-void issue:: displayIssue(){
+void issue:: displayIssue() const{
     cout << "========== ISSUE DETAILS ==========\n\n";
     cout << "Issue ID: "<< id;cout << "\nTitle: "<< title << "\n";cout << "Priority: "<< priority;cout << "\nstatus: "<<status;
     cout << "\n===================================\n"; 

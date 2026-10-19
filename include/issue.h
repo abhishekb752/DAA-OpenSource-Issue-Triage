@@ -11,6 +11,6 @@ class issue{
 
     public:
         issue(int id, string title, int priority, string status);
-        void displayIssue();
+        void displayIssue() const;
         int getID() const;
 };
