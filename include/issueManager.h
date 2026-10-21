@@ -10,4 +10,6 @@ class issueManager{
         bool addIssue(const issue& newIssue );
         void displayIssues() const;
         bool issueExists(int id) const;
+        bool loadFromCSV(const string& filename);
+        bool saveToCSV(const string& filename) const;
 };

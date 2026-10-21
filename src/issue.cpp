@@ -18,3 +18,15 @@ void issue:: displayIssue() const{
 int issue::getID() const{
     return id;
 }
+
+string issue::getTitle() const{
+    return title;
+}
+
+int issue::getPriority() const{
+    return priority;
+}
+
+string issue::getStatus() const{
+    return status;
+}

@@ -1,15 +1,54 @@
 #include <iostream>
 #include <string>
-#include "../include/issueMenu.h"
 #include "../include/issueManager.h"
 #include "../include/inputHandler.h"
 using namespace std;
+
+void issueMenu(issueManager& manager){
+        while (true) {
+
+        cout << "\n========== ISSUE MANAGEMENT ==========\n\n";
+        cout << "1. Add Issue\n";
+        cout << "2. View All Issues\n";
+        cout << "0. Back to Main Menu\n\n";
+
+        int choice = inputHandler::readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: {
+                int id = inputHandler::readInt("Enter Issue ID: ");
+                if (manager.issueExists(id)){
+                    cout << "Issue ID Exists.\n";
+                    break;
+                }
+                string title = inputHandler::readText("Enter Issue Title: ");
+                int priority = inputHandler::readPriority();
+                string status = inputHandler::readStatus();
+
+                issue newIssue(id, title, priority, status);
+
+                if (manager.addIssue(newIssue)){
+                     manager.saveToCSV("data/issues.csv");
+                     cout << "Issue added successfully.\n";    
+                }            
+                else cout << "Issue could not be added.\n";             
+
+                break;
+            }
+            case 2: manager.displayIssues(); break;
+
+            case 0: return;
+
+            default: cout << "Invalid choice. Please enter 0, 1, or 2.\n";
+        }
+    }
+}
 
 int main() {
     int x;
 
     issueManager manager;
-    issueMenu menu(manager);
+    manager.loadFromCSV("data/issues.csv");
 
     do {
     cout << "====================================\n  OPEN SOURCE ISSUE TRIAGE SYSTEM\n====================================\n";
@@ -21,7 +60,7 @@ int main() {
     switch (x){
 
         case 1:{ 
-            menu.run();
+            issueMenu(manager);
             break;}
 
         case 2: {
