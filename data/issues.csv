@@ -1,3 +1,6 @@
 id,title,priority,status
-101,Login Authentication Failed,3,Unresolved
-102,Add Details,2,Unresolved
+105,Login authentication fails,3,Unresolved
+109,Search results loading slowly1,Resolved
+101,Database connection timeout,2,Unresolved
+107,Password reset email not received,2,Resolved
+103,Application crashes on startup,3,Unresolved

@@ -2,38 +2,54 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
+#include <algorithm>
 #include "../include/issueManager.h"
 
 using namespace std;
 
-
 bool issueManager::addIssue(const issue& newIssue) {
 
-    if (issueExists(newIssue.getID()))return false;
-
+    if (newIssue.getID() <= 0) return false;
     if (newIssue.getPriority() < 1 || newIssue.getPriority() > 3) return false;
-
     if (issueExists(newIssue.getID())) return false;
+
     issues.push_back(newIssue);
+
     return true;
 }
 
 
 bool issueManager::issueExists(int id) const {
 
-    for (int i = 0; i < issues.size(); i++) if (issues[i].getID() == id) return true;
-        
+    for (size_t i = 0; i < issues.size(); i++) if (issues[i].getID() == id) return true;
+
     return false;
 }
 
 void issueManager::displayIssues() const {
 
-    if (issues.empty()) cout << "No issues Available\n";
-    
-    else for (int i = 0; i < issues.size(); i++) issues[i].displayIssue();
+    if (issues.empty()) {
+        cout << "No issues Available\n";
+        return;
+    }
 
+    size_t limit = min(issues.size(), MAX_DISPLAY_ISSUES);
+    for (size_t i = 0; i < limit; i++) issues[i].displayIssue();
+    
 }
 
+void issueManager::displayIssues(const vector<issue>& list) const {
+
+    if (list.empty()) {
+        cout << "No issues Available\n";
+        return;
+    }
+
+    size_t limit = min(list.size(), MAX_DISPLAY_ISSUES);
+
+    for (size_t i = 0; i < limit; i++)
+        list[i].displayIssue();
+}
 
 bool issueManager::loadFromCSV(const string& filename) {
 
@@ -75,7 +91,6 @@ bool issueManager::loadFromCSV(const string& filename) {
     return true;
 }
 
-
 bool issueManager::saveToCSV(const string& filename) const {
 
     ofstream file(filename);
@@ -96,3 +111,7 @@ bool issueManager::saveToCSV(const string& filename) const {
 
     return file.good();
 }
+
+vector<issue> issueManager::getIssues() const{ return issues;}
+
+void issueManager::setIssues(const vector<issue>& newIssues) {issues = newIssues;}
