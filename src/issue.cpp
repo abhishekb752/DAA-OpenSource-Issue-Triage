@@ -12,7 +12,7 @@ issue::issue(int id, string title, int priority, string status){
 void issue:: displayIssue() const{
     cout << "\n\n========== ISSUE DETAILS ==========\n\n";
     cout << "Issue ID: "<< id;cout << "\nTitle: "<< title << "\n";cout << "Priority: "<< priority;cout << "\nStatus: "<<status;
-    cout << "\n===================================\n\n"; 
+    cout << "===================================\n\n"; 
 }
 
 int issue::getID() const{

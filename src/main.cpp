@@ -1,8 +1,15 @@
 #include <iostream>
+#include <vector>
 #include <string>
+#include <chrono>
+#include <random>
+
 #include "../include/issueManager.h"
 #include "../include/inputHandler.h"
 #include "../include/mergeSort.h"
+#include "../include/quickSort.h"
+#include "../include/benchmark.h"
+
 using namespace std;
 
 void issueMenu(issueManager& manager){
@@ -68,7 +75,9 @@ int main() {
         }
         case 3: cout<<"3\n"; break;
 
-        case 4: {vector<issue> sortedIssues = manager.getIssues();
+
+        case 4: {
+            vector<issue> sortedIssues = manager.getIssues();
 
             if (sortedIssues.empty()) {
                 cout << "No issues available to sort.\n";
@@ -76,24 +85,49 @@ int main() {
             }
 
             cout << "\n========== SORT ISSUES ==========\n\n";
-            cout << "1. Sort by Issue ID (Ascending)\n";
-            cout << "2. Sort by Priority (High to Low)\n";
-            cout << "0. Back\n";
+            cout << "Select Algorithm:\n";
+            cout << "1. Merge Sort\n";
+            cout << "2. Quick Sort\n";
+            cout << "0. Back\n\n";
 
-            int sortChoice = inputHandler::readInt("Enter choice: ");
+            int algorithm = inputHandler::readInt("Enter choice: ");
 
-            if (sortChoice == 0)
-                break;
+            if (algorithm == 0) break;
 
-            if (sortChoice != 1 && sortChoice != 2) {
-                cout << "Invalid choice.\n";
+            if (algorithm != 1 && algorithm != 2) {
+                cout << "Invalid algorithm choice.\n";
                 break;
             }
 
-            mergeSort(sortedIssues,0,sortedIssues.size() - 1,sortChoice);
+            cout << "\nSelect Criterion:\n";
+            cout << "1. Issue ID (Ascending)\n";
+            cout << "2. Priority (High to Low)\n";
+            cout << "0. Back\n\n";
 
+            int sortBy = inputHandler::readInt("Enter choice: ");
+
+            if (sortBy == 0) break;
+
+            if (sortBy != 1 && sortBy != 2) {
+                cout << "Invalid sorting criterion.\n";
+                break;
+            }
+
+            int high = sortedIssues.size() - 1;
+
+            if (algorithm == 1) {
+                mergeSort(sortedIssues, 0, high, sortBy);
+                cout << "\nSorted using Merge Sort.\n";
+            }
+            else {
+                quickSort(sortedIssues, 0, high, sortBy);
+                cout << "\nSorted using Quick Sort.\n";
+            }
+
+            cout << "\n========== SORTED ISSUES ==========\n";
             manager.displayIssues(sortedIssues);
-            cout << "\nApply this order to the stored issues?\n";
+
+            cout << "\nApply this sorted order to stored issues?\n";
             cout << "1. Yes\n";
             cout << "2. No\n";
 
@@ -106,7 +140,7 @@ int main() {
                     cout << "Sorted order applied and saved successfully.\n";
                 }
                 else {
-                    cout << "Order applied in memory, but saving failed.\n";
+                    cout << "Order applied in memory, but CSV saving failed.\n";
                 }
             }
             else if (confirm == 2) {
@@ -118,11 +152,15 @@ int main() {
 
             break;
         }
+
         case 5: cout<<"5\n"; break;
         case 6: cout<<"6\n"; break;
         case 7: cout<<"7\n"; break;
         case 8: cout<<"8\n"; break;
-        case 9: cout<<"9\n"; break;
+        case 9: {
+            benchmarkSorting();
+            break;
+        }
         case 0: cout<<"Thanks for trying this project out!"; break;
         default: cout<<"Inavild Input\n"; break;
     }
