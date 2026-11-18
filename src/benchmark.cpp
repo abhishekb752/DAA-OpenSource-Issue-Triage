@@ -22,28 +22,7 @@ void benchmarkSorting() {
 
         // 1. Generate IDs
         vector<int> ids;
-========== SORTING BENCHMARK ==========
-Merge Sort vs Quick Sort
 
-Dataset Size: 1000
-Merge Sort: 4.64132 ms | PASS
-Quick Sort: 4.94762 ms | PASS
-
-Dataset Size: 10000
-Merge Sort: 44.5451 ms | PASS
-Quick Sort: 24.5063 ms | PASS
-
-Dataset Size: 100000
-Merge Sort: 470.471 ms | PASS
-Quick Sort: 312.369 ms | PASS
-
-Dataset Size: 1000000
-Merge Sort: 5109.85 ms | PASS
-Quick Sort: 4034.6 ms | PASS
-
-Dataset Size: 10000000
-Merge Sort: 76240.6 ms | PASS
-Quick Sort: 48157.2 ms | PASS
         for (int i = 1; i <= n; i++) ids.push_back(i);
         
 
