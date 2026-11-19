@@ -8,12 +8,14 @@ class issue{
         string title;
         int priority;
         string status;
+        string module;
 
     public:
-        issue(int id, string title, int priority, string status);
+        issue(int id, string title, int priority, string status, string module = "Unspecified");
         void displayIssue() const;
         int getID() const;
         string getTitle() const;
         int getPriority() const;
         string getStatus() const;
+        string getModule() const;
 };

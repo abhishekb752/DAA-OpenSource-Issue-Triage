@@ -61,25 +61,28 @@ bool issueManager::loadFromCSV(const string& filename) {
     }
 
     string line;
-
-    getline(file, line);
+    getline(file, line); // Skip header
 
     while (getline(file, line)) {
 
-        string idText, title, priorityText, status;
+        string idText, title, priorityText, status, module;
 
         stringstream ss(line);
 
         getline(ss, idText, ',');
         getline(ss, title, ',');
         getline(ss, priorityText, ',');
-        getline(ss, status);
+        getline(ss, status, ',');
+
+        // Read module if available
+        if (!getline(ss, module) || module.empty()) module = "Unspecified";
+        
 
         try {
             int id = stoi(idText);
             int priority = stoi(priorityText);
 
-            issue newIssue(id, title, priority, status);
+            issue newIssue(id, title, priority, status, module);
 
             addIssue(newIssue);
         }
@@ -99,14 +102,15 @@ bool issueManager::saveToCSV(const string& filename) const {
         return false;
     }
 
-    file << "id,title,priority,status\n";
+    file << "id,title,priority,status,module\n";
 
     for (const issue& i : issues) {
 
         file << i.getID() << ","
              << i.getTitle() << ","
              << i.getPriority() << ","
-             << i.getStatus() << "\n";
+             << i.getStatus() << ","
+             << i.getModule() << "\n";
     }
 
     return file.good();

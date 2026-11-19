@@ -1,14 +1,15 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <chrono>
 #include <random>
+#include <algorithm>
 
 #include "../include/issueManager.h"
 #include "../include/inputHandler.h"
 #include "../include/mergeSort.h"
 #include "../include/quickSort.h"
 #include "../include/benchmark.h"
+#include "../include/developer.h"
 
 using namespace std;
 
@@ -32,8 +33,9 @@ void issueMenu(issueManager& manager){
                 string title = inputHandler::readText("Enter Issue Title: ");
                 int priority = inputHandler::readPriority();
                 string status = inputHandler::readStatus();
+                string module = inputHandler::readText("Enter Required Module: ");
 
-                issue newIssue(id, title, priority, status);
+                issue newIssue(id, title, priority, status,module);
 
                 if (manager.addIssue(newIssue)){
                      manager.saveToCSV("data/issues.csv");
@@ -57,6 +59,15 @@ int main() {
 
     issueManager manager;
     manager.loadFromCSV("data/issues.csv");
+    vector<developer> developers = {
+        {1, "Aman", "Authentication", 3},
+        {2, "Rahul", "Database", 3},
+        {3, "Priya", "Frontend", 4},
+        {4, "Neha", "Backend", 3},
+        {5, "Rohan", "API", 3},
+        {6, "Sneha", "Testing", 4},
+        {7, "Arjun", "DevOps", 3}
+    };
 
     do {
     cout << "====================================\n  OPEN SOURCE ISSUE TRIAGE SYSTEM\n====================================\n";
@@ -153,7 +164,51 @@ int main() {
             break;
         }
 
-        case 5: cout<<"5\n"; break;
+
+        case 5: {
+            vector<issue> allIssues = manager.getIssues();
+
+            if (allIssues.empty()) {
+                cout << "No issues available for assignment.\n";
+                break;
+            }
+
+            // Fresh developer list for each run
+            vector<developer> availableDevelopers = developers;
+
+            vector<assignment> results = greedyAssign(allIssues, availableDevelopers);
+
+            cout << "\n========== GREEDY ASSIGNMENT ==========\n";
+
+            int limit = min((int)results.size(), 7);
+
+            for (int i = 0; i < limit; i++) {
+                cout << "Issue " << results[i].issueID
+                    << " -> " << results[i].developerName
+                    << " (Developer ID: " << results[i].developerID << ")\n";
+            }
+
+            cout << "\nAssigned Issues (First " << limit << "):\n";
+
+            cout << "\nTotal Assigned: " << results.size() << "\n";
+
+            // Count unresolved issues
+            int unresolved = 0;
+
+            for (const issue& i : allIssues) if (i.getStatus() == "Unresolved") unresolved++;
+            
+
+            cout << "Total Unresolved: " << unresolved << "\n";
+            cout << "Total Unassigned: " << unresolved - results.size() << "\n";
+
+            cout << "\nDeveloper Workload:\n";
+
+            for (const developer& d : availableDevelopers) cout << d.name << " (" << d.skill << "): " << d.workload << "/" << d.capacity << "\n";
+            
+
+            break;
+        }
+
         case 6: cout<<"6\n"; break;
         case 7: cout<<"7\n"; break;
         case 8: cout<<"8\n"; break;
